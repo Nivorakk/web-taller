@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taller Garbí, mecánica del automóvil en El Campello</title>
+  <meta name="description" content="Taller mecánico en El Campello (Alicante). Revisiones, frenos, neumáticos y diagnosis. Recogemos tu coche en casa y te pasamos la ITV.">
+  <!-- Web de demostración con datos ficticios: que no la indexen los buscadores -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1C3557">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+<!-- Símbolos SVG reutilizables: logo, iconos y estrellas de la matrícula -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="estrella" d="M0-1.6.38-.52H1.52L.6.15.94 1.25 0 .6-.94 1.25-.6.15-1.52-.52H-.38Z"/>
+  </defs>
+  <symbol id="tuerca" viewBox="0 0 32 32">
+    <polygon points="30,16 23,28.12 9,28.12 2,16 9,3.88 23,3.88" style="fill: var(--tuerca-cara, #F4C21B)"/>
+    <circle cx="16" cy="16" r="6" style="fill: var(--tuerca-agujero, #1C3557)"/>
+  </symbol>
+  <symbol id="estrellas" viewBox="0 0 24 24">
+    <g fill="#FFCC00">
+      <use href="#estrella" x="12" y="3"/>
+      <use href="#estrella" x="16.5" y="4.2"/>
+      <use href="#estrella" x="19.8" y="7.5"/>
+      <use href="#estrella" x="21" y="12"/>
+      <use href="#estrella" x="19.8" y="16.5"/>
+      <use href="#estrella" x="16.5" y="19.8"/>
+      <use href="#estrella" x="12" y="21"/>
+      <use href="#estrella" x="7.5" y="19.8"/>
+      <use href="#estrella" x="4.2" y="16.5"/>
+      <use href="#estrella" x="3" y="12"/>
+      <use href="#estrella" x="4.2" y="7.5"/>
+      <use href="#estrella" x="7.5" y="4.2"/>
+    </g>
+  </symbol>
+  <symbol id="i-aceite" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3c3.2 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.8-6.8 6-11z"/>
+      <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>
+    </g>
+  </symbol>
+  <symbol id="i-frenos" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.5"/>
+      <circle cx="12" cy="12" r="2.5"/>
+      <path d="M12 5.8v1.4M12 16.8v1.4M5.8 12h1.4M16.8 12h1.4"/>
+      <path d="M16.6 3.6a9.5 9.5 0 0 1 3.8 3.8" stroke-width="3"/>
+    </g>
+  </symbol>
+  <symbol id="i-neumatico" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <circle cx="12" cy="12" r="4.5"/>
+      <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>
+    </g>
+  </symbol>
+  <symbol id="i-diagnosis" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="13" rx="2"/>
+      <path d="M6.5 12.5l2.5-3 2.5 2 3-4 3 3"/>
+      <path d="M9 21h6M12 17v4"/>
+    </g>
+  </symbol>
+  <symbol id="i-aire" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6"/>
+      <path d="M9.5 4.5 12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/>
+    </g>
+  </symbol>
+  <symbol id="i-itv" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="4.5" width="14" height="16.5" rx="2"/>
+      <path d="M9 3h6v3H9z"/>
+      <path d="M8.5 13l2.5 2.5 4.5-5"/>
+    </g>
+  </symbol>
+  <symbol id="i-bateria" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="7" width="18" height="12" rx="2"/>
+      <path d="M7 7V5h3v2M14 7V5h3v2"/>
+      <path d="M7 13h3M14 13h3M15.5 11.5v3"/>
+    </g>
+  </symbol>
+  <symbol id="i-correa" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="7" cy="15" r="4"/>
+      <circle cx="17" cy="8" r="3"/>
+      <circle cx="7" cy="15" r="1"/>
+      <path d="M4.6 11.8 15.3 5.5M9.6 18.1l9.3-7.7"/>
+    </g>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-telefono" viewBox="0 0 24 24">
+    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24">
+    <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-furgo" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 17V7a1 1 0 0 1 1-1h11l4 5 3 1v5h-2"/>
+      <path d="M8 17h7"/>
+      <circle cx="6" cy="17" r="2"/>
+      <circle cx="17" cy="17" r="2"/>
+    </g>
+  </symbol>
+</svg>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera tono-oscuro">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="#inicio">
+      <svg class="marca__icono" aria-hidden="true"><use href="#tuerca"/></svg>
+      <span>Taller Garbí</span>
+    </a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#recogida">Recogida e ITV</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#donde">Dónde estamos</a></li>
+      </ul>
+    </nav>
+    <a class="boton boton--senal cabecera__llamar" href="tel:+34965000000">
+      <svg class="boton__icono" aria-hidden="true"><use href="#i-telefono"/></svg>
+      965 000 000
+    </a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- PORTADA -->
+  <section class="portada tono-oscuro" id="inicio" aria-labelledby="portada-titulo">
+    <div class="contenedor portada__rejilla">
+      <div class="portada__texto">
+        <h1 id="portada-titulo">Mecánica en El Campello, con el presupuesto por delante.</h1>
+        <p class="portada__entradilla">Revisiones, frenos, neumáticos y diagnosis para coches de cualquier marca. Escribe tu matrícula y te buscamos hueco esta semana.</p>
+
+        <form class="placa-form" id="placa-form" action="#cita">
+          <label class="placa-form__etiqueta" for="placa-input">Tu matrícula</label>
+          <div class="placa-form__fila">
+            <div class="placa">
+              <div class="placa__interior">
+                <span class="placa__ue" aria-hidden="true">
+                  <svg><use href="#estrellas"/></svg>
+                  <span>E</span>
+                </span>
+                <input class="placa__input" id="placa-input" name="matricula" type="text"
+                       autocomplete="off" autocapitalize="characters" spellcheck="false"
+                       maxlength="10" placeholder="1234 ABC">
+              </div>
+            </div>
+            <button class="boton boton--senal boton--grande" type="submit">Pedir cita</button>
+          </div>
+        </form>
+
+        <p class="portada__recogida">
+          <svg aria-hidden="true"><use href="#i-furgo"/></svg>
+          <a href="#recogida">¿No puedes venir? Vamos a por tu coche.</a>
+        </p>
+
+        <p class="portada__estado">
+          <span class="estado" id="estado-abierto">De lunes a viernes de 8:00 a 13:30 y de 15:30 a 19:00. Sábados de 9:00 a 13:00.</span>
+          <a href="tel:+34965000000">Llamar al 965 000 000</a>
+        </p>
+      </div>
+
+      <div class="portada__ilustracion">
+        <!-- Ilustración: coche en el elevador. La matrícula del coche cambia con la que escribes -->
+        <svg class="elevador" viewBox="0 0 420 340" role="img" aria-labelledby="elevador-titulo">
+          <title id="elevador-titulo">Un coche subido al elevador del taller</title>
+          <rect x="0" y="318" width="420" height="22" fill="#24426A"/>
+          <line x1="0" y1="331" x2="420" y2="331" stroke="#F4C21B" stroke-width="4" stroke-dasharray="26 14"/>
+          <ellipse cx="210" cy="318" rx="150" ry="5" fill="#0F2038" opacity=".55"/>
+          <!-- columnas -->
+          <rect x="22" y="36" width="22" height="282" rx="3" fill="#8FA0AE"/>
+          <rect x="376" y="36" width="22" height="282" rx="3" fill="#8FA0AE"/>
+          <rect x="30" y="44" width="6" height="266" rx="2" fill="#6E808F"/>
+          <rect x="384" y="44" width="6" height="266" rx="2" fill="#6E808F"/>
+          <rect x="16" y="28" width="34" height="10" rx="3" fill="#B8C4CE"/>
+          <rect x="370" y="28" width="34" height="10" rx="3" fill="#B8C4CE"/>
+          <rect x="12" y="311" width="42" height="8" rx="2" fill="#F4C21B"/>
+          <rect x="366" y="311" width="42" height="8" rx="2" fill="#F4C21B"/>
+          <!-- todo lo que sube con el elevador -->
+          <g class="elevador__carga">
+            <g fill="#F4C21B">
+              <rect x="40" y="214" width="18" height="40" rx="3"/>
+              <rect x="362" y="214" width="18" height="40" rx="3"/>
+              <rect x="44" y="230" width="120" height="10" rx="3"/>
+              <rect x="256" y="230" width="120" height="10" rx="3"/>
+            </g>
+            <rect x="86" y="206" width="44" height="52" rx="9" fill="#20262C"/>
+            <rect x="290" y="206" width="44" height="52" rx="9" fill="#20262C"/>
+            <rect x="54" y="124" width="34" height="18" rx="6" fill="#D5DCE1"/>
+            <rect x="332" y="124" width="34" height="18" rx="6" fill="#D5DCE1"/>
+            <path d="M130 76H290Q300 76 304 86L328 146H92L116 86Q120 76 130 76Z" fill="#F3F5F6"/>
+            <path d="M138 90H282L304 140H116Z" fill="#9FB6C9"/>
+            <path d="M190 90H214L186 140H162Z" fill="#C3D3E0" opacity=".8"/>
+            <rect x="68" y="140" width="284" height="90" rx="24" fill="#F3F5F6"/>
+            <path d="M88 160H148Q154 160 152 166L148 180Q147 184 142 184H94Q88 184 88 178Z" fill="#FFF3C4" stroke="#C3CCD3" stroke-width="2"/>
+            <path d="M332 160H272Q266 160 268 166L272 180Q273 184 278 184H326Q332 184 332 178Z" fill="#FFF3C4" stroke="#C3CCD3" stroke-width="2"/>
+            <rect x="162" y="164" width="96" height="26" rx="6" fill="#2A3440"/>
+            <path d="M168 171H252M168 177H252M168 183H252" stroke="#45525F" stroke-width="2"/>
+            <circle cx="210" cy="177" r="6" fill="#C3CCD3"/>
+            <rect x="72" y="196" width="276" height="34" rx="14" fill="#D5DCE1"/>
+            <rect x="92" y="208" width="30" height="8" rx="4" fill="#FFF3C4"/>
+            <rect x="298" y="208" width="30" height="8" rx="4" fill="#FFF3C4"/>
+            <rect x="166" y="202" width="88" height="20" rx="3" fill="#FFFFFF" stroke="#20262C" stroke-width="1.5"/>
+            <rect x="167" y="203" width="11" height="18" rx="2" fill="#003399"/>
+            <text class="elevador__matricula es-ejemplo" id="placa-coche" x="216" y="216.5" text-anchor="middle">1234 ABC</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="seccion seccion--acero" id="servicios" aria-labelledby="servicios-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <h2 id="servicios-titulo">Qué hacemos</h2>
+        <p>Mecánica general para coches de cualquier marca: gasolina, diésel e híbridos.</p>
+      </div>
+      <ul class="servicios">
+        <li class="servicio">
+          <svg class="servicio__icono" aria-hidden="true"><use href="#i-aceite"/></svg>
+          <h3>Revisión y cambio de aceite</h3>
+          <p>Seguimos el plan de mantenimiento de tu coche y te sellamos el libro de revisiones.</p>
+        </li>
+        <li class="servicio">
+          <svg class="servicio__icono" aria-hidden="true"><use href="#i-frenos"/></svg>
+          <h3>Frenos</h3>
+          <p>Pastillas, discos y líquido de frenos. Te avisamos antes de que sea urgente.</p>
+        </li>
+        <li class="servicio">
+          <svg class="servicio__icono" aria-hidden="true"><use href="#i-neumatico"/></svg>
+          <h3>Neumáticos</h3>
+          <p>Montaje, equilibrado y alineación. Conseguimos cualquier medida en 24 horas.</p>
+        </li>
+        <li class="servicio">
+          <svg class="servicio__icono" aria-hidden="true"><use href="#i-diagnosis"/></svg>
+          <h3>Diagnosis electrónica</h3>
+          <p>Si se enciende un testigo, leemos la centralita y te explicamos qué significa.</p>
+        </li>
+        <li class="servicio">
+          <svg class="servicio__icono" aria-hidden="true"><use href="#i-aire"/></svg>
+          <h3>Aire acondicionado</h3>
+          <p>Carga de gas, búsqueda de fugas y cambio del filtro de habitáculo.</p>
+        </li>
+        <li class="servicio">
+          <svg class="servicio__icono" aria-hidden="true"><use href="#i-itv"/></svg>
+          <h3>Pre-ITV</h3>
+          <p>Revisamos los mismos puntos que miran en la estación para que no haya sorpresas.</p>
+        </li>
+        <li class="servicio">
+          <svg class="servicio__icono" aria-hidden="true"><use href="#i-bateria"/></svg>
+          <h3>Electricidad y batería</h3>
+          <p>Baterías, alternadores, motores de arranque y luces.</p>
+        </li>
+        <li class="servicio">
+          <svg class="servicio__icono" aria-hidden="true"><use href="#i-correa"/></svg>
+          <h3>Embrague y distribución</h3>
+          <p>Cambio de kit completo con precio cerrado según el modelo.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NOS ENCARGAMOS DE TODO -->
+  <section class="seccion recogida" id="recogida" aria-labelledby="recogida-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <h2 id="recogida-titulo">Nos encargamos de todo</h2>
+        <p>Si no puedes traer el coche, vamos a por él. Lo revisamos, le pasamos la ITV en la estación y te lo devolvemos a la puerta de casa. Tú no tienes que moverte.</p>
+      </div>
+
+      <div class="ruta-panel">
+        <!-- Ilustración animada: la furgoneta va de la casa al taller y vuelve -->
+        <svg class="ruta" viewBox="0 10 800 240" role="img" aria-labelledby="ruta-titulo">
+          <title id="ruta-titulo">La furgoneta del taller recoge el coche en casa, lo lleva al taller y lo devuelve.</title>
+          <!-- acera y carretera -->
+          <rect x="0" y="200" width="800" height="8" fill="#B5C0C8"/>
+          <rect x="0" y="208" width="800" height="42" fill="#CBD3D9"/>
+          <line x1="0" y1="228" x2="800" y2="228" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="20 16"/>
+          <!-- casa mediterránea -->
+          <rect x="56" y="104" width="140" height="96" fill="#FFFFFF"/>
+          <rect x="50" y="96" width="152" height="10" rx="2" fill="#DDE3E7"/>
+          <rect x="132" y="64" width="64" height="34" fill="#FFFFFF"/>
+          <rect x="128" y="58" width="72" height="8" rx="2" fill="#DDE3E7"/>
+          <rect x="150" y="72" width="28" height="18" rx="2" fill="#9FB6C9"/>
+          <rect x="78" y="140" width="32" height="60" rx="2" fill="#1C3557"/>
+          <circle cx="103" cy="172" r="2" fill="#F4C21B"/>
+          <rect x="128" y="128" width="46" height="30" rx="2" fill="#9FB6C9"/>
+          <path d="M128 143H174M151 128V158" stroke="#FFFFFF" stroke-width="3"/>
+          <!-- palmera -->
+          <path d="M232 200C230 172 236 140 244 108" stroke="#8A7A66" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <g fill="#5E8466">
+            <path d="M244 108C230 96 214 96 206 104C220 102 232 104 244 108Z"/>
+            <path d="M244 108C238 92 246 80 260 76C252 88 248 98 244 108Z"/>
+            <path d="M244 108C258 98 274 98 282 106C268 104 256 104 244 108Z"/>
+            <path d="M244 108C234 92 220 86 210 88C224 94 234 100 244 108Z"/>
+            <path d="M244 108C256 94 270 88 280 90C268 96 256 102 244 108Z"/>
+          </g>
+          <!-- taller -->
+          <rect x="530" y="76" width="256" height="12" rx="2" fill="#132640"/>
+          <rect x="538" y="86" width="240" height="114" fill="#1C3557"/>
+          <rect x="554" y="98" width="208" height="26" rx="3" fill="#F4C21B"/>
+          <text class="ruta__rotulo" x="658" y="117" text-anchor="middle">Taller Garbí</text>
+          <rect x="560" y="134" width="128" height="66" fill="#C9D4E0"/>
+          <path d="M560 145H688M560 156H688M560 167H688M560 178H688M560 189H688" stroke="#A9B7C4" stroke-width="2"/>
+          <rect x="708" y="146" width="44" height="54" rx="2" fill="#9FB6C9"/>
+          <!-- sello de ITV pasada -->
+          <g class="ruta__itv">
+            <circle cx="744" cy="46" r="26" fill="#F4C21B" stroke="#1C3557" stroke-width="3"/>
+            <text class="ruta__itv-texto" x="744" y="43" text-anchor="middle">ITV</text>
+            <path d="M734 52l6 6 12-12" stroke="#1C3557" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <!-- furgoneta del taller -->
+          <g transform="translate(150 146)">
+            <g class="furgo">
+              <g class="furgo__cuerpo">
+                <path d="M6 2H80Q86 2 90 7L106 30Q116 32 118 40V60Q118 64 114 64H4Q0 64 0 60V8Q0 2 6 2Z" fill="#F4C21B"/>
+                <path d="M85 10L100 31H85Z" fill="#2C4A70"/>
+                <path d="M80 8V60" stroke="#D9AA12" stroke-width="2"/>
+                <rect x="0" y="38" width="118" height="6" fill="#1C3557"/>
+                <use href="#tuerca" x="28" y="8" width="26" height="26" style="--tuerca-cara: #1C3557; --tuerca-agujero: #F4C21B"/>
+                <rect x="111" y="47" width="7" height="6" rx="1" fill="#FFF3C4"/>
+                <rect x="0" y="47" width="4" height="8" fill="#C8463D"/>
+                <rect x="-2" y="58" width="122" height="7" rx="3" fill="#56636E"/>
+              </g>
+              <circle cx="26" cy="64" r="12" fill="#20262C"/>
+              <circle cx="26" cy="64" r="5" fill="#C3CCD3"/>
+              <circle cx="94" cy="64" r="12" fill="#20262C"/>
+              <circle cx="94" cy="64" r="5" fill="#C3CCD3"/>
+            </g>
+          </g>
+        </svg>
+        <div class="ruta-panel__pie">
+          <button class="ruta-panel__pausa" type="button">Pausar animación</button>
+        </div>
+      </div>
+
+      <ol class="pasos">
+        <li class="paso">
+          <span class="paso__num" aria-hidden="true">1</span>
+          <h3>Recogemos el coche</h3>
+          <p>En tu casa o en el trabajo, a la hora que nos digas. Anotamos contigo los kilómetros y el estado del coche.</p>
+        </li>
+        <li class="paso">
+          <span class="paso__num" aria-hidden="true">2</span>
+          <h3>Lo revisamos y pasamos la ITV</h3>
+          <p>Hacemos la pre-ITV en el taller, arreglamos lo necesario con tu permiso y lo llevamos a la estación.</p>
+        </li>
+        <li class="paso">
+          <span class="paso__num" aria-hidden="true">3</span>
+          <h3>Te lo devolvemos</h3>
+          <p>Con el informe de la ITV y la factura, donde lo recogimos.</p>
+        </li>
+      </ol>
+
+      <div class="recogida__accion">
+        <a class="boton boton--mono boton--grande" href="#cita" data-pedir-recogida>Pedir recogida a domicilio</a>
+        <p>20 € ida y vuelta. Gratis en reparaciones de más de 250 €.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIOS -->
+  <section class="seccion seccion--acero" id="precios" aria-labelledby="precios-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <h2 id="precios-titulo">Precios orientativos</h2>
+        <p>Con IVA incluido. El precio final depende del modelo y siempre te lo damos por escrito antes de empezar.</p>
+      </div>
+
+      <div class="precios">
+        <div class="tarifa tarifa--taller">
+          <h3>En el taller</h3>
+          <dl class="tarifa__lista">
+            <div class="tarifa__fila"><dt>Cambio de aceite y filtro</dt><dd class="tarifa__precio">desde 69 €</dd></div>
+            <div class="tarifa__fila"><dt>Revisión según el libro de mantenimiento</dt><dd class="tarifa__precio">desde 139 €</dd></div>
+            <div class="tarifa__fila"><dt>Pastillas de freno delanteras</dt><dd class="tarifa__precio">desde 79 €</dd></div>
+            <div class="tarifa__fila">
+              <dt>Diagnosis electrónica</dt><dd class="tarifa__precio">40 €</dd>
+              <dd class="tarifa__nota">Te la descontamos si haces la reparación con nosotros.</dd>
+            </div>
+            <div class="tarifa__fila"><dt>Pre-ITV</dt><dd class="tarifa__precio">25 €</dd></div>
+            <div class="tarifa__fila"><dt>Carga de aire acondicionado</dt><dd class="tarifa__precio">desde 59 €</dd></div>
+            <div class="tarifa__fila"><dt>Montaje y equilibrado de neumático</dt><dd class="tarifa__precio">12 € por rueda</dd></div>
+            <div class="tarifa__fila"><dt>Alineación de dirección</dt><dd class="tarifa__precio">35 €</dd></div>
+          </dl>
+        </div>
+
+        <div class="tarifa tarifa--domicilio tono-oscuro">
+          <h3>Sin moverte de casa</h3>
+          <dl class="tarifa__lista">
+            <div class="tarifa__fila">
+              <dt>Recogida y entrega a domicilio</dt><dd class="tarifa__precio">20 €</dd>
+              <dd class="tarifa__nota">Ida y vuelta en El Campello y alrededores. Gratis en reparaciones de más de 250 €.</dd>
+            </div>
+            <div class="tarifa__fila">
+              <dt>Gestión de la ITV</dt><dd class="tarifa__precio">30 € + tasa</dd>
+              <dd class="tarifa__nota">Llevamos el coche a la estación y te traemos el informe. La tasa de la ITV se paga aparte.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="tarifa tarifa--compromisos">
+          <h3>Sin sorpresas en la factura</h3>
+          <ul class="compromisos">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Presupuesto por escrito antes de tocar nada.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Si aparece algo más, te llamamos antes de repararlo.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Te enseñamos las piezas cambiadas.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>12 meses de garantía en piezas y mano de obra.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPINIONES -->
+  <section class="seccion opiniones tono-oscuro" id="opiniones" aria-labelledby="opiniones-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <h2 id="opiniones-titulo">Lo que cuentan los clientes</h2>
+      </div>
+      <div class="opiniones__rejilla">
+        <figure class="opinion opinion--destacada">
+          <blockquote>
+            <p>«Me recogieron el coche en casa por la mañana y por la tarde lo tenía en la puerta con la ITV pasada. No tuve que pedir el día libre en el trabajo.»</p>
+          </blockquote>
+          <figcaption>Marisa, de Muchavista</figcaption>
+        </figure>
+        <figure class="opinion">
+          <blockquote>
+            <p>«Me llamaron antes de cambiar nada y la factura fue lo que ponía el presupuesto.»</p>
+          </blockquote>
+          <figcaption>Toni, de El Campello</figcaption>
+        </figure>
+        <figure class="opinion">
+          <blockquote>
+            <p>«Se me encendió el testigo del motor un sábado y me lo miraron esa misma mañana.»</p>
+          </blockquote>
+          <figcaption>Pablo, de Sant Joan d'Alacant</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEDIR CITA -->
+  <section class="seccion seccion--acero" id="cita" aria-labelledby="cita-titulo">
+    <div class="contenedor cita">
+      <div class="cita__intro">
+        <h2 id="cita-titulo">Pide cita</h2>
+        <p>Rellena los datos y se abrirá WhatsApp con el mensaje preparado. Te confirmamos la hora por el mismo chat.</p>
+        <p>¿Prefieres hablar con nosotros? Llama al <a href="tel:+34965000000">965 000 000</a>.</p>
+      </div>
+
+      <form class="formulario" id="form-cita" novalidate>
+        <div class="campo">
+          <label for="f-nombre">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="f-nombre-error">
+          <p class="campo__error" id="f-nombre-error" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="f-telefono">Teléfono</label>
+          <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="f-telefono-error">
+          <p class="campo__error" id="f-telefono-error" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="f-matricula">Matrícula</label>
+          <input id="f-matricula" name="matricula" type="text" autocapitalize="characters" spellcheck="false" maxlength="10" required aria-describedby="f-matricula-error">
+          <p class="campo__error" id="f-matricula-error" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="f-servicio">Qué necesitas</label>
+          <select id="f-servicio" name="servicio" required aria-describedby="f-servicio-error">
+            <option value="">Elige una opción</option>
+            <option>Revisión o cambio de aceite</option>
+            <option>Frenos</option>
+            <option>Neumáticos</option>
+            <option>Diagnosis: se ha encendido un testigo</option>
+            <option>Aire acondicionado</option>
+            <option>Pre-ITV</option>
+            <option>Electricidad o batería</option>
+            <option>Embrague o distribución</option>
+            <option>Otra cosa</option>
+          </select>
+          <p class="campo__error" id="f-servicio-error" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="f-fecha">Día que te viene bien</label>
+          <input id="f-fecha" name="fecha" type="date" required aria-describedby="f-fecha-ayuda f-fecha-error">
+          <p class="campo__ayuda" id="f-fecha-ayuda">De lunes a sábado.</p>
+          <p class="campo__error" id="f-fecha-error" hidden></p>
+        </div>
+
+        <div class="opciones campo--ancho">
+          <fieldset>
+            <legend>Sin moverte de casa</legend>
+            <div class="casilla">
+              <input id="f-recogida" name="recogida" type="checkbox" aria-controls="campo-direccion">
+              <label for="f-recogida">Recogida a domicilio
+                <span class="casilla__nota">Vamos a por el coche y te lo devolvemos. 20 € ida y vuelta.</span>
+              </label>
+            </div>
+            <div class="campo campo--direccion" id="campo-direccion" hidden>
+              <label for="f-direccion">Dirección de recogida</label>
+              <input id="f-direccion" name="direccion" type="text" autocomplete="street-address" aria-describedby="f-direccion-ayuda f-direccion-error">
+              <p class="campo__ayuda" id="f-direccion-ayuda">Calle, número y población.</p>
+              <p class="campo__error" id="f-direccion-error" hidden></p>
+            </div>
+            <div class="casilla">
+              <input id="f-itv" name="itv" type="checkbox">
+              <label for="f-itv">Que me paséis la ITV
+                <span class="casilla__nota">Llevamos el coche a la estación por ti. 30 € más la tasa de la ITV.</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="campo campo--ancho">
+          <label for="f-comentario">Comentario (opcional)</label>
+          <textarea id="f-comentario" name="comentario" rows="3" placeholder="Por ejemplo: hace ruido al frenar."></textarea>
+        </div>
+
+        <div class="formulario__envio campo--ancho">
+          <button class="boton boton--senal boton--grande" type="submit">
+            <svg class="boton__icono" aria-hidden="true"><use href="#i-chat"/></svg>
+            Enviar por WhatsApp
+          </button>
+          <p class="formulario__aviso">Se abrirá WhatsApp con el mensaje escrito. No nos llega nada hasta que lo envíes desde allí.</p>
+        </div>
+        <p class="formulario__ok campo--ancho" id="form-ok" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section class="seccion" id="preguntas" aria-labelledby="preguntas-titulo">
+    <div class="contenedor preguntas">
+      <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
+      <div class="preguntas__lista">
+        <details>
+          <summary>¿Pierdo la garantía del fabricante si hago la revisión aquí?</summary>
+          <div class="respuesta">
+            <p>No. La normativa europea te permite hacer el mantenimiento en un taller independiente sin perder la garantía, siempre que se siga el plan del fabricante y se usen recambios de calidad equivalente. Te sellamos el libro de mantenimiento igual que en el concesionario.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Me dais el presupuesto antes de reparar?</summary>
+          <div class="respuesta">
+            <p>Sí, siempre por escrito y sin compromiso. No cambiamos ninguna pieza sin que nos des el visto bueno.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Hasta dónde vais a recoger el coche?</summary>
+          <div class="respuesta">
+            <p>A El Campello, Mutxamel, Sant Joan d'Alacant, Busot y la playa de San Juan. Si vives en otra zona, pregúntanos y te decimos si podemos ir.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué pasa si el coche no pasa la ITV?</summary>
+          <div class="respuesta">
+            <p>Si solo salen defectos leves, la ITV queda aprobada y te los arreglamos si quieres. Si el resultado es desfavorable, hay dos meses para corregir los defectos y volver a la estación.</p>
+            <p>Te explicamos qué ha fallado y te damos presupuesto. Cuando des el visto bueno, lo reparamos y la volvemos a pasar sin cobrarte otra vez la gestión.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué documentación tengo que dejar para que me paséis la ITV?</summary>
+          <div class="respuesta">
+            <p>El permiso de circulación y la tarjeta ITV (la ficha técnica), en original. Conviene dejar también el justificante del seguro en vigor.</p>
+            <p>Al recoger el coche firmas una autorización para que lo presentemos en tu nombre. Te lo devolvemos todo junto con el informe de la inspección.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Tenéis coche de sustitución?</summary>
+          <div class="respuesta">
+            <p>Tenemos dos coches de cortesía para reparaciones de más de un día. Pídelo al reservar la cita.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Cómo puedo pagar?</summary>
+          <div class="respuesta">
+            <p>En efectivo, con tarjeta o por Bizum.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÓNDE ESTAMOS -->
+  <section class="seccion seccion--acero" id="donde" aria-labelledby="donde-titulo">
+    <div class="contenedor donde">
+      <div class="donde__info">
+        <h2 id="donde-titulo">Dónde estamos</h2>
+        <address>
+          Calle 3, nave 12. Polígono industrial<br>
+          03560 El Campello (Alicante)
+        </address>
+        <ul class="donde__contacto">
+          <li><a href="tel:+34965000000">965 000 000</a></li>
+          <li><a href="https://wa.me/34600000000" target="_blank" rel="noopener">WhatsApp 600 000 000</a></li>
+          <li><a href="mailto:hola@tallergarbi.es">hola@tallergarbi.es</a></li>
+        </ul>
+
+        <h3 class="donde__horario-titulo">Horario</h3>
+        <table class="horario">
+          <tbody>
+            <tr data-dia="1"><th scope="row">Lunes</th><td><span class="tramo">8:00 a 13:30</span> <span class="tramo">y 15:30 a 19:00</span></td></tr>
+            <tr data-dia="2"><th scope="row">Martes</th><td><span class="tramo">8:00 a 13:30</span> <span class="tramo">y 15:30 a 19:00</span></td></tr>
+            <tr data-dia="3"><th scope="row">Miércoles</th><td><span class="tramo">8:00 a 13:30</span> <span class="tramo">y 15:30 a 19:00</span></td></tr>
+            <tr data-dia="4"><th scope="row">Jueves</th><td><span class="tramo">8:00 a 13:30</span> <span class="tramo">y 15:30 a 19:00</span></td></tr>
+            <tr data-dia="5"><th scope="row">Viernes</th><td><span class="tramo">8:00 a 13:30</span> <span class="tramo">y 15:30 a 19:00</span></td></tr>
+            <tr data-dia="6"><th scope="row">Sábado</th><td>9:00 a 13:00</td></tr>
+            <tr data-dia="0"><th scope="row">Domingo</th><td>Cerrado</td></tr>
+          </tbody>
+        </table>
+        <p class="donde__nota">Los festivos cerramos.</p>
+      </div>
+
+      <div class="mapa" id="mapa">
+        <!-- Plano dibujado. El mapa de Google solo se carga si el visitante lo pide (RGPD) -->
+        <div class="mapa__lienzo">
+          <svg class="mapa__dibujo" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="mapa-titulo">
+            <title id="mapa-titulo">Plano de situación del taller en El Campello, cerca de la costa</title>
+            <rect width="640" height="400" fill="#DDE3E7"/>
+            <path d="M420 0C400 60 446 110 420 170C396 222 446 270 430 330C422 362 436 386 444 400H640V0Z" fill="#A9C3D6"/>
+            <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+              <path d="M0 120C150 132 290 112 414 140" stroke-width="10"/>
+              <path d="M70 0C92 120 104 260 124 400" stroke-width="12"/>
+              <path d="M0 312C120 300 280 306 422 282" stroke-width="10"/>
+              <path d="M300 0V400" stroke-width="5"/>
+              <path d="M370 26C362 150 378 260 360 400" stroke-width="5"/>
+              <path d="M110 220H408" stroke-width="5"/>
+            </g>
+            <text class="mapa__mar" transform="translate(470 210) rotate(-90)" text-anchor="middle">Mediterráneo</text>
+            <g transform="translate(300 220)">
+              <path d="M0 0C-4-14-20-22-20-38A20 20 0 0 1 20-38C20-22 4-14 0 0Z" fill="#1C3557"/>
+              <circle cx="0" cy="-38" r="8" fill="#F4C21B"/>
+            </g>
+            <rect x="160" y="168" width="114" height="30" rx="4" fill="#FFFFFF"/>
+            <text class="mapa__etiqueta" x="217" y="189" text-anchor="middle">Taller Garbí</text>
+          </svg>
+        </div>
+        <div class="mapa__capa">
+          <p>Al cargar el mapa, Google puede guardar cookies en tu navegador.</p>
+          <div class="mapa__acciones">
+            <button class="boton boton--mono" type="button" id="cargar-mapa">Cargar mapa de Google</button>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=El+Campello%2C+Alicante" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie tono-oscuro">
+  <div class="contenedor pie__rejilla">
+    <div>
+      <a class="marca" href="#inicio">
+        <svg class="marca__icono" aria-hidden="true"><use href="#tuerca"/></svg>
+        <span>Taller Garbí</span>
+      </a>
+      <p class="pie__lema">Mecánica del automóvil en El Campello desde 1998.</p>
+    </div>
+    <nav aria-label="Secundario">
+      <ul class="pie__lista">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#recogida">Recogida e ITV</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#cita">Pedir cita</a></li>
+        <li><a href="#preguntas">Preguntas frecuentes</a></li>
+      </ul>
+    </nav>
+    <ul class="pie__lista">
+      <li>Calle 3, nave 12. 03560 El Campello</li>
+      <li><a href="tel:+34965000000">965 000 000</a></li>
+      <li><a href="mailto:hola@tallergarbi.es">hola@tallergarbi.es</a></li>
+    </ul>
+  </div>
+  <div class="contenedor pie__legal">
+    <p>Web de demostración. Taller Garbí no existe: el nombre, los datos de contacto, los precios y las opiniones son inventados.</p>
+    <p>Diseño y desarrollo: <a href="https://github.com/Nivorakk" target="_blank" rel="noopener">Nivorak</a></p>
+  </div>
+</footer>
+
+<nav class="barra-movil tono-oscuro" aria-label="Contacto rápido">
+  <a class="boton boton--senal" href="tel:+34965000000">
+    <svg class="boton__icono" aria-hidden="true"><use href="#i-telefono"/></svg>
+    Llamar
+  </a>
+  <a class="boton boton--contorno" href="https://wa.me/34600000000" target="_blank" rel="noopener">
+    <svg class="boton__icono" aria-hidden="true"><use href="#i-chat"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+</body>
+</html>
